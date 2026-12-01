@@ -6,8 +6,13 @@ const MAX_INLINE_VALUES = 6;
 /** A signature this short stays on one line. */
 const MAX_SINGLE_LINE_SIGNATURE = 72;
 
-/** Attribute groups shown as one line under the signature, not attribute by attribute. */
-const COLLAPSED_GROUPS = new Map([['DataBindingAttrs', 'Data binding']]);
+/**
+ * Attributes shown as one line under the signature, not attribute by attribute: each line's label, and the attribute
+ * groups it gathers, in the order the line lists them, so every element's line reads the same. An attribute counts for
+ * the innermost group it is declared in.
+ */
+const COLLAPSED_LINES = new Map([['Data binding', ['DataValueAttr', 'DataBindingAttrs', 'DataConditionAttrs']]]);
+const COLLAPSED_GROUPS = new Set([...COLLAPSED_LINES.values()].flat());
 
 /** How the schema's content groups read in a sentence. A group not listed shows its own name. */
 const GROUP_LABELS = new Map([
@@ -58,8 +63,9 @@ export function formatElementHover(element: ElementDoc): string {
     const required = element.attributes.filter(attribute => attribute.required);
     if (required.length > 0) { parts.push(`Required: ${names(required)}`); }
 
-    for (const [group, label] of COLLAPSED_GROUPS) {
-        const members = element.attributes.filter(attribute => attribute.group === group);
+    for (const [label, groups] of COLLAPSED_LINES) {
+        const rank = (attribute: AttributeDoc) => groups.indexOf(attribute.group ?? '');
+        const members = element.attributes.filter(attribute => rank(attribute) >= 0).sort((a, b) => rank(a) - rank(b));
         if (members.length > 0) { parts.push(`${label}: ${names(members)}`); }
     }
 

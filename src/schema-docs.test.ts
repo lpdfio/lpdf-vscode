@@ -87,9 +87,11 @@ describe('buildSchemaDocs', () => {
         expect(attributeNames('frame')).toContain('padding');
     });
 
-    it('records which attribute group each attribute came from', () => {
-        const binding = element('column').attributes.filter(candidate => candidate.group === 'DataBindingAttrs');
-        expect(binding.map(candidate => candidate.name)).toEqual(['data-value', 'data-source', 'data-if', 'data-if-not']);
+    it('records which attribute group each attribute came from, the innermost where groups nest', () => {
+        const from = (group: string) => element('column').attributes.filter(candidate => candidate.group === group).map(candidate => candidate.name);
+        expect(from('DataBindingAttrs')).toEqual(['data-source']);
+        expect(from('DataConditionAttrs')).toEqual(['data-if', 'data-if-not']);
+        expect(attributeNames('column')).not.toContain('data-value');
     });
 
     it('keeps the text of a layer, text-at, apart from the text of the layout', () => {
