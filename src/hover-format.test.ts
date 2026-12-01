@@ -67,8 +67,14 @@ describe('formatElementHover', () => {
 
     it('collapses data binding attributes to a line under the signature', () => {
         const hover = elementHover('column');
-        expect(hover).toContain('Data binding: `data-value`, `data-source`, `data-if`, `data-if-not`');
-        expect(hover).not.toContain('data-value="');
+        expect(hover).toContain('Data binding: `data-source`, `data-if`, `data-if-not`');
+        expect(hover).not.toContain('data-source="');
+        expect(hover).not.toContain('data-value');
+        expect(elementHover('text')).toContain('Data binding: `data-value`, `data-source`, `data-if`, `data-if-not`');
+        expect(elementHover('layer')).toContain('Data binding: `data-if`, `data-if-not`');
+        const textAt = elementHover('text-at');
+        expect(textAt).toContain('Data binding: `data-value`, `data-if`, `data-if-not`');
+        expect(textAt).not.toContain('data-if="');
     });
 
     it('says what a container holds', () => {
