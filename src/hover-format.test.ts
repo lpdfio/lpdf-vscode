@@ -71,6 +71,8 @@ describe('formatElementHover', () => {
         expect(hover).not.toContain('data-source="');
         expect(hover).not.toContain('data-value');
         expect(elementHover('text')).toContain('Data binding: `data-value`, `data-source`, `data-if`, `data-if-not`');
+        // A code takes data-value after its box attributes, and its line reads as every other one.
+        expect(elementHover('code')).toContain('Data binding: `data-value`, `data-source`, `data-if`, `data-if-not`');
         expect(elementHover('layer')).toContain('Data binding: `data-if`, `data-if-not`');
         const textAt = elementHover('text-at');
         expect(textAt).toContain('Data binding: `data-value`, `data-if`, `data-if-not`');
