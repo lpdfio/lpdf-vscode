@@ -1,12 +1,8 @@
-<img src="media/icon.png" height="48" alt="Lpdf - PDF as Code" />
+<img src="docs/images/features.png" width="900" alt="PDF viewer: Open any PDF in a tab. Search, zoom, thumbnails. PDF diff: See what changed since your last commit, side by side. Markdown to PDF: Edit with live preview, customize with style, export with one click. PDF templates: Build any PDF in XML with live preview and code generator.">
 
-# Lpdf: PDF Viewer & Markdown to PDF
+## PDF viewer
 
-A PDF viewer, Markdown to PDF preview and export, a visual PDF diff, and an editor for [Lpdf](https://lpdf.io?utm_campaign=vscode&utm_medium=referral&utm_source=readme) documents in XML with a live PDF preview, all running on your machine.
-
-## Preview PDF
-
-Right-click a `.pdf` file in the Explorer and select **Lpdf: View PDF**, or use the command palette. To open every PDF this way, turn on the `lpdf.defaultPdfViewer` setting. It follows your light or dark theme.
+Right-click a `.pdf` file in the Explorer and choose **Lpdf: View PDF**, or use the command palette. To open every PDF this way, turn on the `lpdf.defaultPdfViewer` setting. It follows your light or dark theme.
 
 ![The PDF viewer with the page thumbnails and the search bar open, with numbered labels explained in the list below](docs/images/viewer.png)
 
@@ -15,6 +11,37 @@ Right-click a `.pdf` file in the Explorer and select **Lpdf: View PDF**, or use 
 3. Zoom by field, buttons, pinch or Ctrl and the mouse wheel, from 10% to 1000%, with a toggle between fit to width and fit to page.
 4. A two-page view, with or without a cover page.
 5. Save, and document properties.
+
+## PDF diff
+
+Right-click a modified PDF in the Explorer and choose **Lpdf: Compare PDF with HEAD**, or choose it from the **...** menu of an open PDF's tab, to see the version in your last commit beside your working copy. **Lpdf: Compare PDF with branch...** compares with a branch or a tag instead. When you click a changed PDF in the Source Control view, Lpdf offers to open it this way.
+
+![Compare PDF with HEAD: the PDF from the last commit on the left and the working copy on the right, with numbered labels explained in the list below](docs/images/diff.png)
+
+1. **HEAD**: the PDF as of your last commit, with its page count and size. With **Compare PDF with branch...**, the branch or tag you picked.
+2. **Working copy**: the file on disk.
+3. What changed: here, the cover's color, the last word of the title and the first figure.
+4. **Sync scroll**: both sides scroll together. Uncheck it to scroll them apart.
+5. One zoom for both sides: the buttons, a typed percentage, the fit button, or a pinch.
+6. The info button: a table of both documents' properties.
+
+<table>
+<tr>
+<td valign="top" width="42%">
+
+The info button opens the two documents' properties, such as size, page count and producer, in two columns.
+
+1. A property that differs is marked.
+2. How many of them differ.
+
+</td>
+<td valign="top" width="58%">
+
+<img src="docs/images/diff-info.png" width="100%" alt="The properties of the HEAD version and the working copy side by side, with the file size row marked as different, with numbered labels explained in the list on the left">
+
+</td>
+</tr>
+</table>
 
 ## Markdown to PDF
 
@@ -44,40 +71,9 @@ Right-click a `.md` file in the Explorer and choose **Lpdf: Export PDF** to save
 
 How styles and documents link to a `.md` file, its front matter and its images: [Markdown to PDF](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#markdown-to-pdf) in the docs.
 
-## Diff PDF
+## PDF templates
 
-Right-click a modified PDF in the Explorer and select **Lpdf: Compare PDF with HEAD**, or choose it from the **...** menu of an open PDF's tab, to see the version in your last commit beside your working copy. **Lpdf: Compare PDF with branch...** compares with a branch or a tag instead. When you click a changed PDF in the Source Control view, Lpdf offers to open it this way.
-
-![Compare PDF with HEAD: the PDF from the last commit on the left and the working copy on the right, with numbered labels explained in the list below](docs/images/diff.png)
-
-1. **HEAD**: the PDF as of your last commit, with its page count and size. With **Compare PDF with branch...**, the branch or tag you picked.
-2. **Working copy**: the file on disk.
-3. What changed: here, the colour of the heading.
-4. **Sync scroll**: both sides scroll together. Untick it to scroll them apart.
-5. One zoom for both sides: the buttons, a typed percentage, the fit button, or a pinch.
-6. The info button: a table of both documents' properties.
-
-<table>
-<tr>
-<td valign="top" width="42%">
-
-The info button opens the two documents' properties, such as size, page count and producer, in two columns.
-
-1. A property that differs is marked.
-2. How many of them differ.
-
-</td>
-<td valign="top" width="58%">
-
-<img src="docs/images/diff-info.png" width="100%" alt="The properties of the HEAD version and the working copy side by side, with the file size row marked as different, with numbered labels explained in the list on the left">
-
-</td>
-</tr>
-</table>
-
-## Author PDFs
-
-Lpdf describes a document in XML, or in code, and renders the same PDF on every platform. This extension is where you write the XML.
+[Lpdf](https://lpdf.io?utm_campaign=vscode&utm_medium=referral&utm_source=readme) describes a document in XML, or in code, and renders the same PDF on every platform. This extension is where you write the XML.
 
 ### Start from a template
 
@@ -87,70 +83,43 @@ Run **Lpdf: New Document...**, or choose it under **File > New File...** or on a
 
 Any `.xml` file whose root element is `<lpdf>` is an Lpdf document. Run **Lpdf: Preview PDF**, or use the buttons above `<lpdf>`, to open the rendered PDF beside your XML. It updates each time you save.
 
-![The XML next to its live preview, with numbered labels explained in the list below](docs/images/preview.png)
+![The XML next to its live preview, with the menu of languages to generate code in open over them, with numbered labels explained in the list below](docs/images/preview.png)
 
 1. Buttons above the root element: preview, export, generate code, and link a data file. The **Lpdf ◆** item in the status bar opens the preview too.
-2. The preview, which updates when you save.
-3. The viewer's toolbar, with search, zoom, page views, save and properties.
-
-![The same window in a light theme](docs/images/light.png)
+2. The menu **Generate code** opens, to choose the language.
+3. The preview, which updates when you save.
+4. The viewer's toolbar, the same as in the PDF viewer.
 
 ### Autocomplete, validation and hover docs
 
-The XML is checked against the Lpdf schema as you type.
+The XML is checked against the Lpdf schema as you type. Completion offers only what the schema allows at that point.
 
-<table>
-<tr>
-<td valign="top" width="58%">
-
-<img src="docs/images/editor.png" width="100%" alt="A list of the elements the schema allows at the cursor, with numbered labels explained in the list on the right">
-
-</td>
-<td valign="top" width="42%">
-
-Completion offers only what the schema allows at that point.
+![The elements the schema allows at the cursor, with the documentation of the selected one beside them, with numbered labels explained in the list below](docs/images/editor.png)
 
 1. Mistakes are underlined as you type: here, the unfinished tag.
 2. The elements that can go inside this one.
-
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td valign="top" width="42%">
+3. What the selected element does, from the Lpdf schema.
 
 Hover an element or an attribute for what it does, the attributes it takes, and the values each accepts. The text comes from the Lpdf schema.
-
-1. What the element is for, and where the documentation comes from.
-
-</td>
-<td valign="top" width="58%">
-
-<img src="docs/images/hover.png" width="100%" alt="The documentation that appears when hovering over a text element: what it is, and the attributes it takes with their values, with a numbered label explained in the list on the left">
-
-</td>
-</tr>
-</table>
 
 ### Generate code
 
 Run **Lpdf: Generate Code** to turn the saved XML into SDK code that builds the same document. It opens beside your template.
 
-![The Generate Code command offering five languages, with the XML on the left and the generated JavaScript on the right, with numbered labels explained in the list below](docs/images/generate.png)
+![Your XML on the left and the JavaScript that Generate Code wrote from it on the right, with numbered labels explained in the list below](docs/images/generate.png)
 
-1. Choose the language: JavaScript, Python, Java, C# or PHP.
+1. **Generate code**, in the buttons above the root element. It asks for the language: JavaScript, Python, Java, C# or PHP.
 2. Your template.
 3. The code that builds the same document.
+4. A data binding becomes a TODO comment, and its path in braces where your code puts the value.
 
 ### Data, images and export
 
-A `<name>.data.json` file next to `<name>.xml` is the document's data, or **Lpdf: Link Data File...** links another. Images and fonts load from disk. **Lpdf: Export PDF** saves the PDF, and asks for passwords when the document asks for encryption. How each works: [Author Lpdf documents](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#author-lpdf-documents) in the docs.
+A `<name>.data.json` file next to `<name>.xml` is the document's data, or **Lpdf: Link Data File...** links another. Images and fonts load from disk. **Lpdf: Export PDF** saves the PDF, and asks for passwords when the document asks for encryption. A document whose `<output>` asks for `pdfa`, `pdfua` or `pdfx` exports as PDF/A, PDF/UA or PDF/X, and a PDF/A-3 file with a `factur-x.xml` attachment as a Factur-X / ZUGFeRD e-invoice. How each works: [Author Lpdf documents](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#author-lpdf-documents) in the docs.
 
 ## Works offline
 
-The Lpdf engine, PDF viewer, and export all run locally on your machine. No server round-trips, no accounts: your documents stay on your machine. The extension collects no telemetry. The Red Hat XML extension it depends on asks for your consent to its own.
+The Lpdf engine, the PDF viewer and export all run on your machine. No server round-trips, no accounts: your documents never leave it. The extension collects no telemetry. The Red Hat XML extension it depends on asks for your consent to its own.
 
 ## Requirements
 

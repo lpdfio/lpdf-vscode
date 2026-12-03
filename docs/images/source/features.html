@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+    The picture at the top of the README: four panels, each a feature's title, a line about it and a
+    picture of it. `node scripts/feature-strip.mjs` screenshots #strip into docs/images/features.png.
+
+    The panels show in the order they are written here, two to a row. The README's alt text repeats the
+    titles and the lines, so change both together.
+
+    A panel's picture is a screenshot in this folder; `data-crop` is the part of it to show, in pixels of
+    the screenshot (x, y, width, height). It is scaled to fill the panel, centred on that part.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Lpdf for VS Code: features</title>
+    <style>
+        /* Clear, so the corners outside the strip's rounding show the page under the picture, light or dark. */
+        html, body { margin: 0; background: transparent; }
+        body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+
+        /* Every size is a share of the strip's width, so the strip scales like one image. */
+        #frame { container-type: inline-size; }
+        #strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 1.2cqw;
+            background: #141414;
+            /* The panels' rounding plus their distance from the edge, so the corners run parallel. */
+            border-radius: 3.6cqw;
+        }
+        .panel {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 38cqw;
+            margin: 1.2cqw;
+            padding: 0 2.2cqw 2.2cqw;
+            background: #2b2b2b;
+            border: 1px solid #4a4a4a;
+            border-radius: 1.2cqw;
+            box-sizing: border-box;
+        }
+        .panel h2 {
+            margin: 0;
+            padding-top: 2.4cqw;
+            color: #fff;
+            font-size: 2.9cqw;
+            font-weight: 600;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        /* The brand orange, slanted like the Lpdf mark. */
+        .panel h2::before {
+            content: "";
+            display: inline-block;
+            width: 1.4cqw;
+            height: 1.4cqw;
+            margin-right: 1.1cqw;
+            background: #d76f04;
+            transform: skewX(-20deg) translateY(-.2cqw);
+        }
+        .panel p {
+            height: 6cqw;
+            margin: 1cqw 0 1.6cqw;
+            color: #b4b4b4;
+            font-size: 2.3cqw;
+            line-height: 1.3;
+        }
+        .shot {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: .9cqw;
+        }
+        .shot img { position: absolute; max-width: none; }
+    </style>
+</head>
+<body>
+    <div id="frame">
+        <div id="strip">
+            <section class="panel">
+                <h2>PDF viewer</h2>
+                <p>Open any PDF in a tab. Search, zoom, thumbnails.</p>
+                <div class="shot"><img src="strip-viewer.png" data-crop="0,0,1972,1000" alt=""></div>
+            </section>
+            <section class="panel">
+                <h2>PDF diff</h2>
+                <p>See what changed since your last commit, side&nbsp;by&nbsp;side.</p>
+                <div class="shot"><img src="diff.png" data-crop="12,0,1100,556" alt=""></div>
+            </section>
+            <section class="panel">
+                <h2>Markdown to PDF</h2>
+                <p>Edit with live preview, customize with style, export with one click.</p>
+                <div class="shot"><img src="markdown-styles.png" data-crop="0,0,1288,651" alt=""></div>
+            </section>
+            <section class="panel">
+                <h2>PDF templates</h2>
+                <p>Build any PDF in XML with live preview and code generator.</p>
+                <div class="shot"><img src="preview.png" data-crop="0,0,1288,651" alt=""></div>
+            </section>
+        </div>
+    </div>
+    <script>
+        // Scales each picture to cover its panel, centred on its crop, without showing past its edges.
+        function placePicture(img) {
+            const [x, y, width, height] = img.dataset.crop.split(',').map(Number);
+            const box = img.parentElement;
+            const scale = Math.max(box.clientWidth / width, box.clientHeight / height);
+            const shownWidth = img.naturalWidth * scale;
+            const shownHeight = img.naturalHeight * scale;
+            const left = Math.min(0, Math.max(box.clientWidth - shownWidth, -x * scale + (box.clientWidth - width * scale) / 2));
+            const top = Math.min(0, Math.max(box.clientHeight - shownHeight, -y * scale + (box.clientHeight - height * scale) / 2));
+            Object.assign(img.style, { width: `${shownWidth}px`, left: `${left}px`, top: `${top}px` });
+        }
+
+        // The script waits for `data-ready`: "true", or the picture that could not be loaded.
+        const pictures = [...document.querySelectorAll('.shot img')];
+        Promise.all(pictures.map(img => img.decode().catch(() => { throw new Error(img.getAttribute('src')); })))
+            .then(() => {
+                pictures.forEach(placePicture);
+                document.documentElement.dataset.ready = 'true';
+            })
+            .catch(error => { document.documentElement.dataset.ready = `missing ${error.message}`; });
+    </script>
+</body>
+</html>
