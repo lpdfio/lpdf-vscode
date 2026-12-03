@@ -13,6 +13,8 @@ dist/**/*.d.ts
 .gitignore
 package-lock.json
 scripts/
+DEVELOPMENT.md
+CLAUDE.md
 media/viewer/README.md
 media/viewer/vendored.json
 .gitattributes
