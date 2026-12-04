@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.39.1 — 2026-12-04
+### VS Code extension
+- Updated name, description, keywords and README
+
 ## v0.39.0 (core) — 2026-12-03
 ### Charts
 - A `<chart>` element draws a chart from numbers, written like a table: each `<series>` is a column, each `<category>` a row and each `<value>` a cell. A chart of one series needs no `<series>`. It takes room in the flow as an image does, never splits across pages, and in a tagged document is a figure with its `alt`
