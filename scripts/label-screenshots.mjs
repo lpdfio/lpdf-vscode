@@ -101,6 +101,19 @@ html, body { margin: 0; background: #000; }
 }
 
 /**
+ * The PNG the README gets: one palette of up to 256 colors, which a screenshot fits with no difference to
+ * the eye, in about a third of the bytes of the browser's own PNG. The README loads every picture from
+ * GitHub each time its page opens.
+ * @param {Uint8Array} png The picture as the browser took it.
+ * @returns {Promise<Buffer>}
+ */
+export async function compressPng(png) {
+    // Loaded here, so that the tests that only plan the pictures don't load sharp's native library.
+    const { default: sharp } = await import('sharp');
+    return sharp(png).png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 }).toBuffer();
+}
+
+/**
  * Reads the spec.
  * @param {string} [file] The spec file.
  * @returns {Record<string, object>}
@@ -135,7 +148,7 @@ async function run(names) {
             await page.setViewport({ width: plan.crop.width, height: plan.crop.height, deviceScaleFactor: 1 });
             await page.setContent(labelPageHtml(`data:image/png;base64,${png.toString('base64')}`, plan));
             const element = await page.$('#shot');
-            await element.screenshot({ path: path.join(IMAGES_DIR, `${name}.png`) });
+            fs.writeFileSync(path.join(IMAGES_DIR, `${name}.png`), await compressPng(await element.screenshot()));
             await page.close();
             process.stdout.write(`${name}.png  ${plan.crop.width}x${plan.crop.height}  ${plan.labels.length} labels\n`);
         }

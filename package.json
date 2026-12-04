@@ -1,7 +1,7 @@
 {
   "name": "lpdf",
-  "displayName": "Lpdf: PDF Viewer & Markdown to PDF",
-  "description": "PDF viewer, Markdown to PDF, PDF diff and XML editor with live PDF preview",
+  "displayName": "Lpdf: PDF viewer, PDF diff, Markdown to PDF, and PDF templates",
+  "description": "PDF as code: build templates in XML with data binding and live preview, export PDF/A, PDF/UA, PDF/X or Factur-X / ZUGFeRD, and generate the code in JavaScript, Python, Java, C# or PHP. Runs on your machine.",
   "license": "SEE LICENSE IN LICENSE",
   "publisher": "lpdfio",
   "version": "0.0.0",
@@ -17,6 +17,8 @@
   "bugs": {
     "url": "https://github.com/lpdfio/lpdf/issues"
   },
+  "homepage": "https://lpdf.io?utm_campaign=vscode&utm_medium=referral&utm_source=marketplace",
+  "qna": "https://github.com/lpdfio/lpdf/issues",
   "engines": {
     "vscode": "^1.95.0",
     "node": ">=18.17.1"
@@ -29,6 +31,7 @@
     "xml",
     "markdown",
     "pdf viewer",
+    "pdf reader",
     "pdf diff",
     "pdf compare",
     "pdf preview",
@@ -39,7 +42,18 @@
     "pdf create",
     "pdf design",
     "document",
-    "template"
+    "template",
+    "pdf template",
+    "pdf generator",
+    "invoice",
+    "report",
+    "zugferd",
+    "factur-x",
+    "pdfa",
+    "pdfua",
+    "pdfx",
+    "e-invoice",
+    "xml to pdf"
   ],
   "categories": [
     "Programming Languages",
@@ -57,7 +71,11 @@
       {
         "viewType": "lpdf.pdfViewer",
         "displayName": "Lpdf Viewer",
-        "selector": [{ "filenamePattern": "*.pdf" }],
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
         "priority": "option"
       }
     ],
@@ -79,26 +97,87 @@
       }
     },
     "commands": [
-      { "command": "lpdf.newDocument",    "title": "Lpdf: New Document..." },
-      { "command": "lpdf.openPdf",        "title": "Lpdf: View PDF" },
-      { "command": "lpdf.previewPdf",     "title": "Lpdf: Preview PDF", "icon": "media/lpdf-mark.svg" },
-      { "command": "lpdf.exportPdf",      "title": "Lpdf: Export PDF"  },
-      { "command": "lpdf.generateHere",   "title": "Lpdf: Generate Code" },
-      { "command": "lpdf.linkMarkdownStyles",   "title": "Lpdf: Link Markdown Styles..." },
-      { "command": "lpdf.unlinkMarkdownStyles", "title": "Lpdf: Unlink Markdown Styles" },
-      { "command": "lpdf.createLpdfDocument",   "title": "Lpdf: Create Lpdf Document" },
-      { "command": "lpdf.unlinkLpdfDocument",   "title": "Lpdf: Unlink Lpdf Document" },
-      { "command": "lpdf.linkMarkdownFile",     "title": "Lpdf: Link Markdown File..." },
-      { "command": "lpdf.unlinkMarkdownFile",   "title": "Lpdf: Unlink Markdown File" },
-      { "command": "lpdf.linkDataFile",   "title": "Lpdf: Link Data File..."  },
-      { "command": "lpdf.unlinkDataFile", "title": "Lpdf: Unlink Data File"   },
-      { "command": "lpdf.generateTs",     "title": "Lpdf: Generate JavaScript from XML" },
-      { "command": "lpdf.generatePy",     "title": "Lpdf: Generate Python from XML" },
-      { "command": "lpdf.generateJava",   "title": "Lpdf: Generate Java from XML" },
-      { "command": "lpdf.generateCs",     "title": "Lpdf: Generate C# from XML" },
-      { "command": "lpdf.generatePhp",    "title": "Lpdf: Generate PHP from XML" },
-      { "command": "lpdf.diffPdf",        "title": "Lpdf: Compare PDF with HEAD" },
-      { "command": "lpdf.diffPdfWithRef", "title": "Lpdf: Compare PDF with branch..." }
+      {
+        "command": "lpdf.newDocument",
+        "title": "Lpdf: New Document..."
+      },
+      {
+        "command": "lpdf.openPdf",
+        "title": "Lpdf: View PDF"
+      },
+      {
+        "command": "lpdf.previewPdf",
+        "title": "Lpdf: Preview PDF",
+        "icon": "media/lpdf-mark.svg"
+      },
+      {
+        "command": "lpdf.exportPdf",
+        "title": "Lpdf: Export PDF"
+      },
+      {
+        "command": "lpdf.generateHere",
+        "title": "Lpdf: Generate Code"
+      },
+      {
+        "command": "lpdf.linkMarkdownStyles",
+        "title": "Lpdf: Link Markdown Styles..."
+      },
+      {
+        "command": "lpdf.unlinkMarkdownStyles",
+        "title": "Lpdf: Unlink Markdown Styles"
+      },
+      {
+        "command": "lpdf.createLpdfDocument",
+        "title": "Lpdf: Create Lpdf Document"
+      },
+      {
+        "command": "lpdf.unlinkLpdfDocument",
+        "title": "Lpdf: Unlink Lpdf Document"
+      },
+      {
+        "command": "lpdf.linkMarkdownFile",
+        "title": "Lpdf: Link Markdown File..."
+      },
+      {
+        "command": "lpdf.unlinkMarkdownFile",
+        "title": "Lpdf: Unlink Markdown File"
+      },
+      {
+        "command": "lpdf.linkDataFile",
+        "title": "Lpdf: Link Data File..."
+      },
+      {
+        "command": "lpdf.unlinkDataFile",
+        "title": "Lpdf: Unlink Data File"
+      },
+      {
+        "command": "lpdf.generateTs",
+        "title": "Lpdf: Generate JavaScript from XML"
+      },
+      {
+        "command": "lpdf.generatePy",
+        "title": "Lpdf: Generate Python from XML"
+      },
+      {
+        "command": "lpdf.generateJava",
+        "title": "Lpdf: Generate Java from XML"
+      },
+      {
+        "command": "lpdf.generateCs",
+        "title": "Lpdf: Generate C# from XML"
+      },
+      {
+        "command": "lpdf.generatePhp",
+        "title": "Lpdf: Generate PHP from XML"
+      },
+      {
+        "command": "lpdf.diffPdf",
+        "title": "Lpdf: Compare PDF with HEAD"
+      },
+      {
+        "command": "lpdf.diffPdfWithRef",
+        "title": "Lpdf: Compare PDF with branch..."
+      }
     ],
     "menus": {
       "file/newFile": [
@@ -130,12 +209,30 @@
         }
       ],
       "commandPalette": [
-        { "command": "lpdf.linkMarkdownStyles",   "when": "editorLangId == markdown" },
-        { "command": "lpdf.unlinkMarkdownStyles", "when": "editorLangId == markdown" },
-        { "command": "lpdf.createLpdfDocument",   "when": "editorLangId == markdown" },
-        { "command": "lpdf.unlinkLpdfDocument",   "when": "editorLangId == markdown" },
-        { "command": "lpdf.linkMarkdownFile",     "when": "lpdf.isLpdfDocument" },
-        { "command": "lpdf.unlinkMarkdownFile",   "when": "lpdf.isLpdfDocument" }
+        {
+          "command": "lpdf.linkMarkdownStyles",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "lpdf.unlinkMarkdownStyles",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "lpdf.createLpdfDocument",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "lpdf.unlinkLpdfDocument",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "lpdf.linkMarkdownFile",
+          "when": "lpdf.isLpdfDocument"
+        },
+        {
+          "command": "lpdf.unlinkMarkdownFile",
+          "when": "lpdf.isLpdfDocument"
+        }
       ],
       "explorer/context": [
         {
@@ -201,7 +298,8 @@
     "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts",
     "test:vsix": "node test/vsix/smoke.mjs",
-    "docs:images": "node scripts/label-screenshots.mjs"
+    "docs:images": "node scripts/label-screenshots.mjs",
+    "docs:features": "node scripts/feature-strip.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -209,6 +307,7 @@
     "@vscode/vsce": "^4.0.0",
     "happy-dom": "^21.0.4",
     "puppeteer-core": "^24.43.1",
+    "sharp": "^0.34.5",
     "typescript": "^5.0.0",
     "vitest": "^5.0.5"
   },

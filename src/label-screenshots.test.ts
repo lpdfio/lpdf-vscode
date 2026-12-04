@@ -114,10 +114,18 @@ describe('the screenshots of the README', () => {
         expect(fs.existsSync(path.join(IMAGES_DIR, `${name}.png`)), `run npm run docs:images: ${name}.png is missing`).toBe(true);
     });
 
-    it('are all used by the README, and the README uses nothing else from docs/images', () => {
+    it('are all used by the README, which uses nothing else from docs/images but the feature strip', () => {
         const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
         const used = [...readme.matchAll(/docs\/images\/([\w-]+)\.png/g)].map(match => match[1]);
-        expect([...new Set(used)].sort()).toEqual(Object.keys(spec).sort());
+        // features.png is made from its HTML by scripts/feature-strip.mjs, not from labels.json.
+        expect([...new Set(used)].sort()).toEqual([...Object.keys(spec), 'features'].sort());
+    });
+
+    // The scripts write palette PNGs (color type 3); a picture saved some other way is about three times the size.
+    it('are compressed, as the scripts write them', () => {
+        for (const file of fs.readdirSync(IMAGES_DIR).filter(name => name.endsWith('.png'))) {
+            expect(fs.readFileSync(path.join(IMAGES_DIR, file))[25], `${file} is not a palette PNG: make it with npm run docs:images`).toBe(3);
+        }
     });
 
     it('are not in the package', () => {
