@@ -9,7 +9,7 @@ The extension is free to use. It has two parts, under different terms:
 - **Part 1, the extension code,** is MIT licensed.
 - **Part 2, the Lpdf engine** in `wasm/`, may be used through this extension by anyone, free of charge, for any purpose.
 
-Third-party components are listed in `THIRD_PARTY_LICENSES`, under their own terms. The Lpdf name and logo are trademarks of Codesense LLC and are not licensed under either part. Feedback about the extension is covered by the Feedback terms of the Lpdf License: https://lpdf.io/license
+Third-party components are listed in `THIRD_PARTY_LICENSES`, under their own terms. The Lpdf name and logo are trademarks of Codesense LLC and are not licensed under either part. Feedback about the extension is covered by section 16 (Feedback) of the Lpdf License: https://lpdf.io/license
 
 ---
 
@@ -49,4 +49,4 @@ Anyone may use the engine through this extension, as published by Codesense LLC,
 
 Using the engine files outside this extension is governed by the Lpdf License: https://lpdf.io/license
 
-The engine is provided "as is", without warranty of any kind. The Disclaimer of Warranty and the limit of liability in the Lpdf License apply to it.
+The engine is provided "as is", without warranty of any kind. Section 21 (No Liability) of the Lpdf License applies to it.
