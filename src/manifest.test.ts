@@ -4,12 +4,21 @@ import { describe, expect, it } from 'vitest';
 
 const manifest = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'), 'utf8')) as {
   contributes: {
+    chatSkills: { path: string; when?: string }[];
     commands: { command: string; title: string }[];
     menus: Record<string, { command: string; when?: string; group?: string }[]>;
     configuration: { properties: Record<string, { type: string; enum?: string[]; default?: string; scope?: string }> };
   };
 };
 const extensionSource = readFileSync(join(__dirname, 'extension.ts'), 'utf8');
+
+describe('the agent skill in the manifest', () => {
+  // The folder comes from core with the engine (make build-vscode, and the workflows' "Download agent skill"), and
+  // VS Code loads a skill only from a folder named as the skill's `name`: lpdf.
+  it('contributes the skill for every chat, with no when clause', () => {
+    expect(manifest.contributes.chatSkills).toEqual([{ path: './skills/lpdf/SKILL.md' }]);
+  });
+});
 
 describe('the Markdown preview in the manifest', () => {
   const entries = manifest.contributes.menus['explorer/context'].filter(e => e.when === 'resourceLangId == markdown');

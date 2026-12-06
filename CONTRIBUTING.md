@@ -30,15 +30,20 @@ content of your documents; check it before you post it.
 ## Building it yourself
 
 The extension code is MIT licensed, so you can build and modify your own copy.
-The Lpdf engine is not in this repository, and neither is the schema the editor
-checks documents against. Take both from the same Lpdf release, the engine into
-`wasm/` and the schema into `schema/`, then build:
+The Lpdf engine is not in this repository, and neither are the schema the
+editor checks documents against and the agent skill Copilot reads. Take all
+three from the same Lpdf release, the engine into `wasm/`, the schema into
+`schema/` and the skill into `skills/lpdf/`, then build:
 
 ```bash
 TAG=$(gh release view --repo lpdfio/lpdf --json tagName -q .tagName)
 gh release download "$TAG" --repo lpdfio/lpdf --pattern lpdf.js --pattern lpdf_bg.wasm --pattern THIRD_PARTY_LICENSES_ENGINE.txt --dir wasm
 mkdir -p schema
 gh api -H "Accept: application/vnd.github.raw+json" "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$TAG" > schema/lpdf.xsd
+CORE=$(mktemp -d)
+git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/lpdfio/lpdf.git "$CORE"
+git -C "$CORE" sparse-checkout set skills/lpdf
+rm -rf skills && mkdir -p skills && cp -R "$CORE/skills/lpdf" skills/
 npm install
 npm run build
 ```

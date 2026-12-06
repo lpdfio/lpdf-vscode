@@ -67,6 +67,11 @@
   ],
   "main": "./dist/extension.js",
   "contributes": {
+    "chatSkills": [
+      {
+        "path": "./skills/lpdf/SKILL.md"
+      }
+    ],
     "customEditors": [
       {
         "viewType": "lpdf.pdfViewer",
