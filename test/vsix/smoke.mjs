@@ -50,6 +50,12 @@ const RUNTIME_FILES = [
  */
 const LICENSE_FILES = ['wasm/THIRD_PARTY_LICENSES_ENGINE.txt'];
 
+/**
+ * The agent skill that VS Code's chat loads from the package (`chatSkills`), copied from core with the engine. Git
+ * doesn't track it, so every file of it on disk must be in the package.
+ */
+const SKILL_FOLDER = 'skills/lpdf';
+
 /** Folders whose every file in git must be in the package: the viewer's and the templates'. */
 const SHIPPED_FOLDERS = ['media', 'templates'];
 
@@ -149,6 +155,20 @@ function shippedFiles() {
     if (result.error) { throw new GitListError(result.error.message); }
     if (result.status !== 0) { throw new GitListError(result.stderr.trim()); }
     return result.stdout.split('\0').filter(file => file && !LEFT_OUT.has(file));
+}
+
+/**
+ * The files of SKILL_FOLDER on disk, which the package must carry.
+ * @returns {string[]} Their paths, relative to the extension's folder, with `/` between folders; none when the
+ *   folder isn't there.
+ */
+function skillFiles() {
+    const folder = path.join(ROOT, SKILL_FOLDER);
+    if (!fs.existsSync(folder)) { return []; }
+    return fs.readdirSync(folder, { recursive: true, withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => path.relative(ROOT, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+        .sort();
 }
 
 /**
@@ -282,6 +302,15 @@ async function smokeTest(vsixPath, checker) {
     for (const file of [main, ...RUNTIME_FILES, ...LICENSE_FILES].filter(file => file && file !== '.')) {
         checker.check(`${file} is in the package`, packaged.has(file));
     }
+    const skill = skillFiles();
+    checker.check(`${SKILL_FOLDER}/SKILL.md is in the package`, packaged.has(`${SKILL_FOLDER}/SKILL.md`));
+    const skillMissing = skill.filter(file => !packaged.has(file));
+    checker.check(
+        `every file of ${SKILL_FOLDER}/ is in the package`,
+        skill.length > 0 && skillMissing.length === 0,
+        skill.length === 0 ? `no ${SKILL_FOLDER}/ next to the package: make build-vscode copies it from core`
+            : skillMissing.length ? `${skillMissing.length} missing: ${skillMissing.slice(0, 10).join(', ')}` : `${skill.length} files`,
+    );
     const missing = shippedFiles().filter(file => !packaged.has(file));
     checker.check(
         `every file git has under ${SHIPPED_FOLDERS.join('/ and ')}/ is in the package`,

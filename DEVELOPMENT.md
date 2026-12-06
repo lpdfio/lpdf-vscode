@@ -115,7 +115,8 @@ themes take `dark` or `light`; those for display scaling take `2` or `3`.
 The smoke test, `test/vsix/smoke.mjs`, checks the package rather than the
 source tree. It unpacks the `.vsix` into a temporary folder, checks that
 the files the extension loads are in it (the engine and its worker, the
-schema, and every file git has under `media/` and `templates/`), and
+schema, every file git has under `media/` and `templates/`, and the agent
+skill under `skills/lpdf/`, which `make build-vscode` in core copies), and
 renders each template through the packaged `dist/engine.js`, opening the
 PDF with the packaged PDF.js. It catches a `.vscodeignore` rule that leaves
 out something the extension needs, and a path that works only in the

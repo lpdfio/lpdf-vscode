@@ -84,6 +84,20 @@ jobs:
             "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
             || { echo "::error::Could not download schema/lpdf.xsd at core RC $CORE_TAG"; exit 1; }
 
+      # ── Download the agent skill at the RC tag ───────────────────────────────
+      # skills/lpdf/ is not committed either: like the schema, it comes from
+      # CORE_TAG, so the skill that chat loads from the package (`chatSkills`)
+      # describes the engine the package carries. A sparse clone takes the
+      # folder alone.
+      - name: Download agent skill
+        run: |
+          git clone --quiet --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
+            https://github.com/lpdfio/lpdf.git "$RUNNER_TEMP/core"
+          git -C "$RUNNER_TEMP/core" sparse-checkout set skills/lpdf
+          [ -f "$RUNNER_TEMP/core/skills/lpdf/SKILL.md" ] \
+            || { echo "::error::Core $CORE_TAG has no skills/lpdf/SKILL.md"; exit 1; }
+          rm -rf skills && mkdir -p skills && cp -R "$RUNNER_TEMP/core/skills/lpdf" skills/
+
       # ── Build and package ────────────────────────────────────────────────────
       # The package.json version stays the repo's placeholder: this .vsix is for
       # installing by hand, never for the Marketplace.

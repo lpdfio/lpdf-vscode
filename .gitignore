@@ -8,5 +8,8 @@ dist/
 # The schema, from the same core release as the engine
 /schema/
 
+# The agent skill that chat loads (chatSkills), from the same core release as the engine
+/skills/
+
 # Screenshots left by the browser suites
 test/browser/.out/
