@@ -40,9 +40,10 @@ TAG=$(gh release view --repo lpdfio/lpdf --json tagName -q .tagName)
 gh release download "$TAG" --repo lpdfio/lpdf --pattern lpdf.js --pattern lpdf_bg.wasm --pattern THIRD_PARTY_LICENSES_ENGINE.txt --dir wasm
 mkdir -p schema
 gh api -H "Accept: application/vnd.github.raw+json" "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$TAG" > schema/lpdf.xsd
-git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/lpdfio/lpdf.git /tmp/lpdf-core
-git -C /tmp/lpdf-core sparse-checkout set skills/lpdf
-rm -rf skills && mkdir -p skills && cp -R /tmp/lpdf-core/skills/lpdf skills/
+CORE=$(mktemp -d)
+git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/lpdfio/lpdf.git "$CORE"
+git -C "$CORE" sparse-checkout set skills/lpdf
+rm -rf skills && mkdir -p skills && cp -R "$CORE/skills/lpdf" skills/
 npm install
 npm run build
 ```
